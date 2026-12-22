@@ -9,85 +9,116 @@
     tools:context=".MainActivity">
 
     <TextView
-        android:id="@+id/textVeiw_hello_world"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Hello World!"
-        app:layout_constraintBottom_toTopOf="@id/product_title"
+        android:id="@+id/tv_app_title"
+        android:layout_width="220dp"
+        android:layout_height="60dp"
+        android:background="@color/black"
+        android:text="Анкета"
+        android:textAlignment="center"
+        android:textColor="@color/white"
+        android:textSize="28sp"
+        android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_goneMarginBottom="100dp" />
-
-    <TextView
-        android:id="@+id/product_title"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Название"
-        app:layout_constraintBottom_toTopOf="@id/product_price"
-        app:layout_constraintTop_toBottomOf="@id/textVeiw_hello_world"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_goneMarginBottom="100dp"
-        />
-
-    <TextView
-        android:id="@+id/product_price"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Цена: "
-        app:layout_constraintBottom_toTopOf="@id/product_quantity"
-        app:layout_constraintTop_toBottomOf="@id/product_title"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_goneMarginBottom="100dp"
-        />
-
-
-    <TextView
-        android:id="@+id/product_quantity"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Кол-во!"
-        android:textSize="10pt"
-        app:layout_constraintBottom_toTopOf="@id/btn_show"
-        app:layout_constraintTop_toBottomOf="@id/product_price"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_goneMarginBottom="100dp"
-        />
-
-    <Button
-        android:id="@+id/btn_show"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Показать данные товара"
-        app:layout_constraintTop_toBottomOf="@id/product_quantity"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        android:layout_marginBottom="100dp"
-        android:layout_marginTop="100dp"
-        android:backgroundTint="@color/black"/>
-
-    <EditText
-        android:id="@+id/editText_login"
-        android:layout_width="200dp"
-        android:layout_height="wrap_content"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/btn_show" />
+        app:layout_constraintBottom_toTopOf="@id/imv_person_image"/>
 
     <ImageView
-        android:id="@+id/imageView"
-        android:layout_width="80dp"
-        android:layout_height="80dp"
-        android:src="@mipmap/ic_launcher"
-        app:layout_constraintBottom_toBottomOf="@+id/textVeiw_hello_world"
+        android:id="@+id/imv_person_image"
+        android:layout_width="200dp"
+        android:layout_height="200dp"
+        android:background="@color/black"
+        android:src="@drawable/monkey"
+        android:scaleType="centerCrop"
+        android:contentDescription="Аватарка Пользователя"
+        app:layout_constraintBottom_toTopOf="@id/tv_name"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toBottomOf="@id/tv_app_title"/>
+    <TextView
+        android:id="@+id/tv_name"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Name:"
+        android:textStyle="bold"
+        android:textSize="18sp"
+        app:layout_constraintEnd_toStartOf="@+id/edt_name"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/imv_person_image"
+        app:layout_constraintBottom_toTopOf="@id/tv_surname"
+        android:layout_marginTop="30dp"
+        android:layout_marginStart="30dp"/>
+    <EditText
+        android:id="@+id/edt_name"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint=" Введите имя "
+        android:textSize="18sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/tv_name"
+        app:layout_constraintTop_toBottomOf="@+id/imv_person_image"
+        app:layout_constraintBottom_toTopOf="@id/edt_surname"
+        android:layout_marginTop="30dp" />
+    <TextView
+        android:id="@+id/tv_surname"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="44dp"
+        android:text="Surname:"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toStartOf="@+id/edt_surname"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tv_name"
+        app:layout_constraintBottom_toTopOf="@id/tv_patronymic"
+        android:layout_marginStart="30dp"/>
+    <EditText
+        android:id="@+id/edt_surname"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:hint=" Введите фамилию "
+        android:textSize="18sp"
+        app:layout_constraintBottom_toTopOf="@id/edt_patronymic"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/tv_surname"
+        app:layout_constraintTop_toBottomOf="@id/edt_name" />
+    <TextView
+        android:id="@+id/tv_patronymic"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="44dp"
+        android:text="Patronymic:"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toTopOf="@id/btn_send"
+        app:layout_constraintEnd_toStartOf="@+id/edt_patronymic"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tv_surname"
+        android:layout_marginStart="30dp"/>
+    <EditText
+        android:id="@+id/edt_patronymic"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:hint=" Введите отчество "
+        android:textSize="18sp"
+        app:layout_constraintBottom_toTopOf="@id/btn_send"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/tv_patronymic"
+        app:layout_constraintTop_toBottomOf="@id/edt_surname" />
+    <Button
+        android:id="@+id/btn_send"
+        android:layout_width="180dp"
+        android:layout_height="wrap_content"
+        android:text="Отправить данные"
+        app:layout_constraintTop_toBottomOf="@id/tv_patronymic"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:backgroundTint="@android:color/black"
+        app:flow_horizontalAlign="center"/>
+
 
 
 
